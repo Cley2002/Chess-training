@@ -1,4 +1,4 @@
-const C='chess-ai-v1',F=['./','index.html','chess.min.js','stockfish.js','manifest.webmanifest','icon-192.png','icon-512.png'];
+const C='chess-ai-v2',F=['./','index.html','chess.min.js','stockfish.js','openings.json','manifest.webmanifest','icon-192.png','icon-512.png','fonts/inter-latin-400-normal.woff2','fonts/inter-latin-600-normal.woff2','fonts/inter-latin-700-normal.woff2'].concat(['w','b'].flatMap(c=>['K','Q','R','B','N','P'].map(p=>'pieces/'+c+p+'.svg')));
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.put(e.request,cp));return res})))});
